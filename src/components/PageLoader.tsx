@@ -1,4 +1,5 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
+import { ToriiLogo } from './ToriiLogo';
 
 interface PageLoaderProps {
   onComplete: () => void;
@@ -6,51 +7,59 @@ interface PageLoaderProps {
 
 export const PageLoader: React.FC<PageLoaderProps> = ({ onComplete }) => {
   const [fadingOut, setFadingOut] = useState<boolean>(false);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [progress, setProgress] = useState<number>(15);
 
   const handleFinish = () => {
     if (fadingOut) return;
     setFadingOut(true);
-    setTimeout(onComplete, 600);
+    sessionStorage.setItem('renkairo-intro-seen', '1');
+    setTimeout(onComplete, 350);
   };
 
   useEffect(() => {
-    // Attempt auto-play video
-    if (videoRef.current) {
-      videoRef.current.play().catch(() => {});
+    if (sessionStorage.getItem('renkairo-intro-seen') === '1') {
+      onComplete();
+      return;
     }
 
-    // Automatically finish loading after 3.5 seconds and open normal website
-    const timer = setTimeout(() => {
-      handleFinish();
-    }, 3500);
+    const tick = window.setInterval(() => {
+      setProgress((prev) => {
+        if (prev >= 100) {
+          window.clearInterval(tick);
+          handleFinish();
+          return 100;
+        }
+        return Math.min(100, prev + 22);
+      });
+    }, 140);
 
-    return () => clearTimeout(timer);
+    const safety = window.setTimeout(handleFinish, 1200);
+
+    return () => {
+      window.clearInterval(tick);
+      window.clearTimeout(safety);
+    };
   }, []);
 
   return (
     <div
       onClick={handleFinish}
-      className={`fixed inset-0 z-50 bg-black cursor-pointer overflow-hidden transition-opacity duration-700 ${
+      className={`fixed inset-0 z-[60] bg-[#0a0b0e] text-white flex flex-col items-center justify-center p-6 cursor-pointer select-none transition-opacity duration-300 ${
         fadingOut ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
-      <video
-        ref={videoRef}
-        autoPlay
-        muted
-        playsInline
-        onEnded={handleFinish}
-        onError={handleFinish}
-        className="w-full h-full object-cover"
-      >
-        <source
-          src="/videos/From Klickpin.com- Recreate these viral ways to style your festive table youll want to recreate this weekend that balance trend comfort and everyd.mp4"
-          type="video/mp4"
-        />
-      </video>
+      <div className="flex flex-col items-center space-y-6 max-w-xs w-full text-center">
+        <ToriiLogo size="lg" showBlogBadge={false} />
+        <div className="w-full h-1 bg-slate-800 rounded-full overflow-hidden">
+          <div
+            className="h-full bg-red-600 transition-all duration-150 ease-out"
+            style={{ width: `${progress}%` }}
+          />
+        </div>
+        <div className="text-[11px] font-mono text-slate-400 tracking-wider uppercase">
+          Initializing Cloud &amp; RDTP Portal • Click to Skip
+        </div>
+      </div>
     </div>
   );
 };
-
-

@@ -1,3 +1,30 @@
+export type PlatformId = 'windows-setup' | 'windows-portable' | 'linux-node' | 'macos-source';
+
+export interface InstallerArtifact {
+  id: PlatformId;
+  label: string;
+  shortLabel: string;
+  platform: string;
+  arch: string;
+  version: string;
+  channel: string;
+  buildDate: string;
+  fileName: string;
+  displayFileSize: string;
+  fileSizeBytes: number;
+  downloadUrl: string;
+  bootstrapperUrl: string;
+  bootstrapperName: string;
+  checksumUrl: string;
+  sha256: string;
+  md5: string;
+  sha512?: string;
+  cliVerifyCmd: string;
+  cliInstallCmd: string;
+  silentSupported: boolean;
+  notes: string;
+}
+
 export interface BlogPost {
   id: string;
   title: string;
@@ -6,20 +33,19 @@ export interface BlogPost {
   author: {
     name: string;
     role: string;
-    avatar: string;
+    initials: string;
   };
   date: string;
   readTime: string;
   category: string;
   tags: string[];
   summary: string;
-  content: string; // Markdown / HTML formatted string
+  content: string;
   codeSnippet?: {
     language: string;
     filename: string;
     code: string;
   };
-  architectureDiagram?: string;
 }
 
 export interface InstallerInfo {
@@ -31,6 +57,7 @@ export interface InstallerInfo {
   downloadUrl: string;
   sha256: string;
   md5: string;
+  sha512: string;
   minRequirements: {
     os: string;
     cpu: string;
@@ -38,17 +65,32 @@ export interface InstallerInfo {
     disk: string;
     optional: string[];
   };
+  recommendedRequirements: {
+    os: string;
+    cpu: string;
+    ram: string;
+    disk: string;
+    network: string;
+  };
   features: string[];
+  changelog: {
+    version: string;
+    date: string;
+    highlights: string[];
+  }[];
+  editions: InstallerArtifact[];
 }
 
 export interface ArchitectureComponent {
   id: string;
   name: string;
-  type: 'client' | 'gateway' | 'backend' | 'node' | 'compute';
+  type: 'client' | 'companion' | 'gateway' | 'backend' | 'sandbox' | 'compute';
+  port?: string;
   description: string;
   tech: string[];
   details: string;
-  status: 'active' | 'standby' | 'disposable';
+  files: string[];
+  status: 'active' | 'isolated' | 'disposable';
 }
 
 export interface IntentSimStep {
@@ -58,3 +100,14 @@ export interface IntentSimStep {
   timestamp: string;
   log?: string;
 }
+
+export type ActiveTab =
+  | 'home'
+  | 'articles'
+  | 'architecture'
+  | 'simulator'
+  | 'install'
+  | 'hosting'
+  | 'about'
+  | 'startup'
+  | 'docs';

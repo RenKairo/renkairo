@@ -1,26 +1,28 @@
-# RenKairo Blog-Installer ⛩️
+# RenKairo Company Website, Engineering Blog & Installer Hub ⛩️
 
-> **Production-Ready Technical Blog & Installer Hub for RenKairo IDE v1.0.0**
+> **Official Portal, Technical Blog, Documentation & Verified Release Hub for RenKairo Desktop IDE v2.0.0**
 
-This repository contains the production website showcasing RenKairo's AI-powered cloud orchestration architecture alongside the official `RenKairo IDE Setup 1.0.0.exe` setup binary replicated from the core `renkairo/Rekairo-ui` build outputs.
+This application serves as RenKairo Intelligence Lab's public website, architectural showcase, SDK documentation portal, and verified download/installer hub for `RenKairo IDE Setup 2.0.0.exe` (NSIS) and `RenKairo IDE 1.0.0.exe` (Portable), plus automated Windows/Linux/macOS bootstrappers.
 
 ---
 
 ## 🌟 Key Features
 
-- 📖 **Deep Technical Blog Articles**: 4 comprehensive architectural deep dives covering Intent DAG resolution, Electron 44 + Monaco + xterm.js PTY multiplexing, SSH node federation, and disposable Colab GPU orchestration.
-- 💾 **Replicated Setup Binary**: Direct download host for `RenKairo IDE Setup 1.0.0.exe` (~122 MB) with SHA-256 hash validation and system specs.
-- ⚡ **Natural Language Intent Simulator**: Live interactive sandbox demonstrating how plain English prompts are parsed into multi-node execution steps.
-- 📐 **Interactive Topology Inspector**: Visual system map of Client Layer -> Spring Cloud API Gateway -> Spring Boot 3 Shiro Backend -> FastAPI Node Agents -> Compute Layer.
-- 🚀 **Production Deployment Ready**: Ships with Vite 6 bundle optimization, Tailwind CSS, Dockerfile, Nginx config, and Vercel/Netlify deployment guides.
+- 📖 **Engineering Journal (`BlogReader`)**: 5 deep-dive technical articles covering Rekairo-ui IDE internals, v2.0.0 installation & SHA-256 verification, zero-wait RDTP streaming & Theorem 1, Bubblewrap kernel sandboxing, and the startup vision.
+- 💾 **Interactive Installer Wizard (`InstallerSection`)**: Platform selector (Windows NSIS v2.0.0, Windows Portable v1.0.0, Linux/Shiro Node, macOS Source), modular component configurator, dynamically generated bootstrapper CLI commands, and real SHA-256 / MD5 cryptographic verification.
+- 📜 **Real Downloadable Bootstrappers (`public/downloads/`)**:
+  - `install-renkairo.ps1` — PowerShell installer that downloads the official `.exe`, verifies SHA-256 digest automatically, supports `/S` silent installation, and optionally installs the Python RDTP SDK.
+  - `install-renkairo.sh` — Bash installer for Linux/macOS compute nodes, Bubblewrap verification, and RDTP SDK setup.
+  - `checksums.sha256` — Official cryptographic digest manifest.
+- 🏢 **Complete Company & Technical Pages**: Dedicated interactive views for **About**, **Hosting**, **Startup Story & Roadmap**, **Developer Docs & SDK**, **System Architecture Topology**, and **Orchestration Simulator**.
 
 ---
 
 ## 🛠️ Tech Stack
 
-- **Framework**: React 19, TypeScript, Vite 6
-- **Styling**: Tailwind CSS v4, Glassmorphism, Dark Aesthetics
-- **Icons**: Lucide Icons
+- **Framework**: React 18, TypeScript, Vite 6
+- **Styling**: Tailwind CSS v3, Dark/Light Theme Persistence, Japanese Torii Aesthetic
+- **Icons**: Lucide React
 - **Deployment**: Docker, Nginx, Vercel, Netlify
 
 ---
